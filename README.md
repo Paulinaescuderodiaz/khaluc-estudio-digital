@@ -14,7 +14,8 @@ Presentar servicios de desarrollo web y digitalización, mostrar ejemplos de pro
 - Catálogo de servicios y planes con precios de referencia.
 - Portafolio con PetHub (proyecto académico de frontend) y conceptos demostrativos.
 - Selección de plan que completa automáticamente el formulario.
-- Validación HTML de campos obligatorios y correo.
+- Validación de campos obligatorios con mensajes accesibles, mínimos de contenido y detección de errores de escritura comunes en correos.
+- Comprobación de registros de correo (MX) en Google Public DNS; solo se consulta el dominio, no la dirección completa. No comprueba que exista el buzón ni que el usuario sea su propietario.
 - Generación local de una solicitud de cotización, con opciones para copiar y descargar.
 - Identidad visual propia: lavanda pastel, crema, oliva y ciruela.
 
@@ -45,10 +46,11 @@ khaluc-symbol.png  # Símbolo de marca
 
 ## Alcance actual y mejoras futuras
 
-Esta versión es un sitio estático. El formulario prepara solicitudes en el navegador: no envía correos, no almacena datos ni integra un backend. Los ejemplos de velas y serigrafía son conceptos demostrativos, no trabajos entregados a clientes. La implementación futura puede incorporar contacto comercial, pruebas automatizadas y optimización de imágenes.
+Esta versión es un sitio estático. El formulario prepara solicitudes en el navegador: no envía correos, no almacena datos ni integra un backend. Para verificar la propiedad de una cuenta y recibir solicitudes reales hará falta un servicio de verificación por enlace o código. Los ejemplos de velas y serigrafía son conceptos demostrativos, no trabajos entregados a clientes. La implementación futura puede incorporar contacto comercial, pruebas automatizadas y optimización de imágenes.
 
 ## Autora
 
 Paulina Escudero — Desarrollo frontend y soluciones digitales.
 
 [GitHub](https://github.com/Paulinaescuderodiaz)
+

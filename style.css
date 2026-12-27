@@ -157,3 +157,19 @@ footer{background:var(--lavender);color:var(--plum)}
 .footer-bottom a{color:var(--deep-olive);font-weight:600;margin-right:0}
 @media(max-width:730px){.site-footer{padding-top:34px}.footer-main{grid-template-columns:1fr 1fr;gap:28px;padding-bottom:30px}.footer-identity{grid-column:1/-1}.footer-bottom::before{left:20px;right:20px}.footer-contact .button{font-size:13px;padding:10px 12px;min-height:42px}}
 @media(max-width:420px){.footer-main{grid-template-columns:1fr;gap:25px}.footer-group{gap:9px}.footer-contact .button{width:auto}.footer-bottom{flex-wrap:wrap;gap:8px}}
+
+/* Formulario: validación visible y accesible. */
+#quote-form .form-required{margin:0;font-size:13px;font-weight:500;color:var(--muted)}
+#quote-form label{display:block;line-height:1.45}
+#quote-form label input,#quote-form label select,#quote-form label textarea{display:block;margin-top:7px}
+#quote-form .field-required{color:#8a3d49;font-weight:700}
+#quote-form .field-hint,#quote-form .field-error{display:block;margin-top:6px;font-size:13px;line-height:1.45;font-weight:400}
+#quote-form .field-hint{color:var(--muted)}
+#quote-form .field-error{color:#902f41;font-weight:600}
+#quote-form [aria-invalid="true"]{border:2px solid #a53d4e;background:#fff9fa}
+#quote-form [aria-invalid="true"]:focus{outline:2px solid #a53d4e;outline-offset:2px}
+#quote-form .form-feedback{margin:0;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--olive);color:var(--deep-olive)}
+#quote-form .form-feedback[data-kind="error"]{background:#f9e8eb;color:#842c3c}
+#quote-form .button:disabled{cursor:wait;opacity:.7;transform:none}
+#quote-form [hidden]{display:none!important}
+
