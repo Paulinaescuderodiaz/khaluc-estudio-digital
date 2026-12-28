@@ -11,7 +11,8 @@ Presentar servicios de desarrollo web y digitalización, mostrar ejemplos de pro
 ## Funcionalidades
 
 - Landing page con navegación por secciones y menú móvil.
-- Catálogo de servicios y planes con precios de referencia.
+- Catálogo de servicios y planes con precios regulares y precios de lanzamiento comparables.
+- Campaña de lanzamiento: 10% de descuento para los primeros tres clientes que confirmen la contratación y el anticipo. La disponibilidad se confirma manualmente al cotizar; el envío del formulario no reserva un cupo.
 - Portafolio con PetHub (proyecto académico de frontend) y conceptos demostrativos.
 - Selección de plan que completa automáticamente el formulario.
 - Validación de campos obligatorios con mensajes accesibles, mínimos de contenido y detección de errores de escritura comunes en correos.
@@ -54,4 +55,9 @@ Paulina Escudero — Desarrollo frontend y soluciones digitales.
 
 [GitHub](https://github.com/Paulinaescuderodiaz)
 
+
+
+## Administración de la promoción
+
+La campaña se muestra en HTML/CSS. No se utiliza un contador de cupos ficticio ni automático; el estudio controla las tres contrataciones confirmadas. Al agotarse, retirar la sección `#lanzamiento`, los precios de lanzamiento y las referencias a la promoción del formulario, restablecer los precios regulares y publicar los cambios. Los importes promocionales equivalen al 90% de los precios regulares, en CLP.
 
