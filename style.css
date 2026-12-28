@@ -209,3 +209,22 @@ footer{background:var(--lavender);color:var(--plum)}
 /* Fase 3: imagen principal responsive, contenedor estable y sin carga duplicada. */
 .hero-art.has-image picture{position:absolute;inset:0;display:block}
 .hero-art.has-image picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* Fase 4: portafolio exploratorio. Las fotos se cargan de forma diferida. */
+.portfolio-filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.portfolio-filters[hidden],.portfolio-projects article[hidden]{display:none!important}
+.portfolio-filter{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #b9a9c4;background:transparent;color:var(--plum)}
+.portfolio-filter[aria-pressed=true]{background:var(--deep-olive);border-color:var(--deep-olive);color:#fff}
+.portfolio-projects article{display:flex;flex-direction:column;min-width:0}
+.portfolio-projects .preview{height:auto;aspect-ratio:4/3;overflow:hidden}
+.portfolio-photo{position:relative;background:var(--lavender)}
+.portfolio-photo img{position:absolute;max-width:none;width:200%;height:200%;object-fit:fill;top:0;left:0}
+.portfolio-photo.spa img{left:-100%}
+.portfolio-photo.arch img{top:-100%}
+.portfolio-photo.shop img{top:-100%;left:-100%}
+.portfolio-projects .project-text{flex:1;display:flex;flex-direction:column;gap:10px}
+.portfolio-projects .project-text p{flex:1}
+.portfolio-projects .portfolio-link{align-self:stretch;margin-top:8px;min-height:44px}
+.portfolio-projects .portfolio-link span{margin-left:5px;color:inherit;font-size:inherit}
+.portfolio-note{color:var(--muted);font-size:14px;margin-top:22px}
+@media(max-width:730px){.portfolio-projects .preview{aspect-ratio:4/3}.portfolio-filter{font-size:13px;padding:9px 13px}}

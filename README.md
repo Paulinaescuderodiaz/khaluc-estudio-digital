@@ -49,7 +49,7 @@ khaluc-wordmark.webp, khaluc-symbol.webp  # Marca optimizada para la página
 
 ## Alcance actual y mejoras futuras
 
-El sitio estático utiliza Formspree como backend administrado. El formulario transmite los datos de contacto y proyecto al servicio, que los valida, almacena las solicitudes y envía notificaciones al correo comercial. El identificador del formulario no es una credencial secreta. El plan gratuito tiene límites de envíos; el visitante ve confirmación en la web, no recibe una respuesta automática por correo. La consulta MX comprueba el dominio, no la existencia o propiedad individual de una cuenta; esa verificación queda como mejora futura. Los ejemplos de velas y serigrafía son conceptos demostrativos, no trabajos entregados a clientes. La implementación futura puede incorporar verificación de propiedad del correo, pruebas automatizadas adicionales y monitorización continua.
+El sitio estático utiliza Formspree como backend administrado. El formulario transmite los datos de contacto y proyecto al servicio, que los valida, almacena las solicitudes y envía notificaciones al correo comercial. El identificador del formulario no es una credencial secreta. El plan gratuito tiene límites de envíos; el visitante ve confirmación en la web, no recibe una respuesta automática por correo. La consulta MX comprueba el dominio, no la existencia o propiedad individual de una cuenta; esa verificación queda como mejora futura. Los ejemplos del portafolio son demostraciones, no trabajos entregados a clientes. PetHub es un proyecto académico en equipo, presentado mediante un recorrido ilustrativo. La implementación futura puede incorporar verificación de propiedad del correo, pruebas automatizadas adicionales y monitorización continua.
 
 ## Autora
 
@@ -103,3 +103,33 @@ La reducción medida del peso en el perfil de prueba fue del 95,5%. No represent
 - Chromium: 390 × 844 (DPR 2) y 1440 × 900 (DPR 1), sin desbordamiento horizontal ni errores JavaScript.
 - Verificación visual antes/después, menú móvil y cierre con Escape, las tres opciones de plan, precios promocionales, validación de campos y confirmación/descarga de cotización mediante respuestas DNS y Formspree simuladas (sin enviar datos ni consumir cuota).
 - Se conservó script.js sin cambios.
+
+## Fase 4 — Portafolio interactivo (28 de diciembre de 2026)
+
+La sección principal ofrece seis proyectos filtrables: cuatro demostraciones funcionales, el caso académico PetHub y el concepto original de serigrafía. Se conservaron la identidad de KHALUC, la promoción, la cotización y la configuración de Formspree.
+
+| Página | Funciones demostrativas |
+|---|---|
+| `demo-restaurante.html` — Casa Bruma | Carta por categorías y reserva de mesa simulada. |
+| `demo-estetica.html` — Estudio Luma | Selección de servicios y agenda simulada. |
+| `demo-profesional.html` — Línea Sur | Servicios y resumen de solicitud de proyecto. |
+| `demo-tienda.html` — KHALUC Candle Co. | Categorías, carrito, cantidades, subtotal y pedido simulado. |
+| `pethub.html` — PetHub | Caso de estudio, aporte frontend, tecnologías, arquitectura y recorrido conceptual de cuatro módulos. |
+
+- Las cuatro demostraciones contienen negocios ficticios o colecciones conceptuales; no transmiten datos, no reservan horas, no realizan pedidos ni cobran dinero. No se incorpora backend ni servicio de pago nuevo.
+- PetHub describe el proyecto académico y distingue el aporte frontend de Paulina del backend realizado por su compañera. El recorrido se reconstruyó como ilustración interactiva con datos de ejemplo: no es una captura ni una instancia operativa de la aplicación.
+- `demo.css` y `demo.js` ofrecen componentes visuales, filtros y simulaciones compartidas, sin paquetes externos. `portfolio-photo.webp` agrupa cuatro imágenes conceptuales generadas para las demos (186.234 bytes); la portada principal mantiene sus imágenes optimizadas anteriores.
+- Los sitios ficticios usan `noindex` para evitar confusión con negocios reales. PetHub tiene una URL canónica incluida en `sitemap.xml`; ello no acredita indexación efectiva.
+- Pruebas funcionales locales en Chromium con pantallas de 390 × 844 y 1440 × 900: navegación, filtros, reservas, agenda, resumen de proyecto, carrito y simulación de pedido, paneles de PetHub, selección de plan y endpoint del formulario existente. Las seis páginas se comprobaron sin desbordamiento horizontal, errores JavaScript ni recursos fallidos. No se enviaron cotizaciones, reservas o pedidos reales.
+
+### Comprobación de rendimiento de laboratorio
+Lighthouse 12.8.2 y Chromium 158; una ejecución por página y perfil en servidor HTTP local, con configuración equivalente a la fase 3.
+
+| Página / perfil | Rendimiento | Accesibilidad | Buenas prácticas | SEO técnico | LCP |
+|---|---:|---:|---:|---:|---:|
+| Inicio móvil | 100 | 100 | 100 | 100 | 1,58 s |
+| Inicio escritorio | 100 | 100 | 100 | 100 | 0,36 s |
+| Casa Bruma móvil | 99 | 100 | 100 | 63* | 1,95 s |
+| PetHub móvil | 100 | 100 | 100 | 100 | 0,90 s |
+
+*La puntuación SEO de Casa Bruma refleja la decisión intencional de no indexar las demos ficticias. CLS de 0 en las cuatro mediciones. El peso de recursos observado para el inicio fue 103.876 bytes en móvil y 290.301 en escritorio (la imagen diferida del portafolio llegó a cargarse en este perfil). No son datos de usuarios reales, ni acreditan posicionamiento o resultados comerciales.
