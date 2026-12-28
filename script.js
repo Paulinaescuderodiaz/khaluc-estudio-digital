@@ -1,4 +1,4 @@
-/* KHALUC: validación de formulario y comprobación del dominio de correo. */
+/* KHALUC: validación de formulario, comprobación de dominio y envío seguro con Formspree. */
 const typoDomains = Object.freeze({
   'gmailm.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com',
   'gmial.com':'gmail.com','gmaill.com':'gmail.com','gmail.co':'gmail.com',
@@ -29,8 +29,9 @@ function validateField(name, value) {
   switch(name) {
     case 'nombre': return clean.length >= 2 && clean.length <= 100 ? '' : 'Ingresa tu nombre (mínimo 2 caracteres).';
     case 'negocio': return clean.length >= 2 && clean.length <= 120 ? '' : 'Ingresa el nombre de tu negocio (mínimo 2 caracteres).';
-    case 'correo': return emailProblem(clean);
-    case 'plan': return clean ? '' : 'Selecciona el servicio que necesitas.';
+    case 'correo':
+    case 'email': return emailProblem(clean);
+    case 'plan': return ['Esencial','Profesional','Negocio Digital','Reservas online','Digitalización','Rediseño y mantenimiento','Otro / No estoy seguro'].includes(clean) ? '' : 'Selecciona el servicio que necesitas.';
     case 'idea': return clean.length >= 20 && clean.length <= 2000 ? '' : 'Cuéntanos un poco más sobre tu proyecto (mínimo 20 caracteres).';
     default: return '';
   }
@@ -56,9 +57,10 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
 const form=document.querySelector('#quote-form'),plan=document.querySelector('#plan-select');
 const result=document.querySelector('#quote-result'),status=document.querySelector('#copy-status');
 const feedback=document.querySelector('#quote-feedback'),submit=document.querySelector('#quote-submit');
-const fields=['nombre','negocio','correo','plan','idea'].map(name=>form.elements.namedItem(name));
+const fields=['nombre','negocio','email','plan','idea'].map(name=>form.elements.namedItem(name));
+const planButtons=[...document.querySelectorAll('.plan-btn')];
 const touched=new Set();
-let request='',activeCheck=null;
+let request='',activeCheck=null,sending=false;
 form.noValidate=true;
 function fieldError(field,message) {
   const element=document.querySelector('#'+field.name+'-error');
@@ -77,10 +79,11 @@ function resetResult() {
 }
 function setBusy(busy) {
   submit.disabled=busy;
-  submit.textContent=busy?'Verificando correo…':'Preparar solicitud';
+  submit.textContent=busy?(sending?'Enviando solicitud…':'Verificando correo…'):'Enviar solicitud';
   if(busy) form.setAttribute('aria-busy','true'); else form.removeAttribute('aria-busy');
 }
 function fieldChanged(field) {
+  if(sending) return;
   if(activeCheck){activeCheck.abort();activeCheck=null;setBusy(false);}
   resetResult();showFeedback('');
   if(touched.has(field.name)) fieldError(field,validateField(field.name,field.value));
@@ -90,7 +93,8 @@ fields.forEach(field=>{
   field.addEventListener('input',()=>fieldChanged(field));
   if(field.tagName==='SELECT') field.addEventListener('change',()=>fieldChanged(field));
 });
-document.querySelectorAll('.plan-btn').forEach(b=>b.addEventListener('click',()=>{
+planButtons.forEach(b=>b.addEventListener('click',()=>{
+  if(sending) return;
   plan.value=b.dataset.plan;fieldChanged(plan);document.querySelector('#cotizar').scrollIntoView();
   plan.focus({preventScroll:true});
 }));
@@ -110,28 +114,50 @@ form.addEventListener('submit',async e=>{
     firstInvalid.focus();return;
   }
   const snapshot=Object.fromEntries(fields.map(field=>[field.name,field.value.trim()]));
-  const domain=snapshot.correo.split('@')[1].toLowerCase();
+  const domain=snapshot.email.split('@')[1].toLowerCase();
   const controller=new AbortController();activeCheck=controller;
   setBusy(true);showFeedback('Estamos comprobando el dominio de tu correo…');
-  const timer=setTimeout(()=>controller.abort(),8000);
+  let timer=setTimeout(()=>controller.abort(),8000);
   try{
     const valid=await verifyMailDomain(domain,controller.signal);
     if(activeCheck!==controller) return;
     if(!valid){
-      fieldError(form.elements.namedItem('correo'),'El dominio no tiene un servidor de correo válido. Revisa la dirección e inténtalo nuevamente.');
+      fieldError(form.elements.namedItem('email'),'El dominio no tiene un servidor de correo válido. Revisa la dirección e inténtalo nuevamente.');
       showFeedback('No pudimos validar el dominio de tu correo.','error');
-      form.elements.namedItem('correo').focus();return;
+      form.elements.namedItem('email').focus();return;
+    }
+    clearTimeout(timer);
+    sending=true;
+    [...fields,...planButtons].forEach(field=>field.disabled=true);
+    setBusy(true);
+    showFeedback('Estamos enviando tu solicitud…');
+    timer=setTimeout(()=>controller.abort(),20000);
+    const response=await fetch(form.action,{
+      method:'POST',
+      headers:{'Accept':'application/json','Content-Type':'application/json'},
+      body:JSON.stringify({...snapshot,_subject:'Nueva cotización — KHALUC Estudio Digital'}),
+      credentials:'omit',signal:controller.signal
+    });
+    const data=await response.json().catch(()=>null);
+    if(!response.ok||!data||data.ok!==true){
+      showFeedback('No se pudo confirmar el envío. Revisa los datos o contacta a KHALUC por correo.','error');
+      return;
     }
     showFeedback('');
-    request=['SOLICITUD DE COTIZACIÓN — KHALUC ESTUDIO DIGITAL','Nombre: '+snapshot.nombre,'Negocio: '+snapshot.negocio,'Correo: '+snapshot.correo,'Servicio: '+snapshot.plan,'Descripción: '+snapshot.idea].join('\n');
+    request=['SOLICITUD DE COTIZACIÓN — KHALUC ESTUDIO DIGITAL','Nombre: '+snapshot.nombre,'Negocio: '+snapshot.negocio,'Correo: '+snapshot.email,'Servicio: '+snapshot.plan,'Descripción: '+snapshot.idea].join('\n');
+    form.reset();touched.clear();fields.forEach(field=>fieldError(field,''));
     result.hidden=false;status.textContent='';
     result.scrollIntoView({block:'nearest',behavior:'smooth'});
   }catch(error){
     if(activeCheck!==controller) return;
-    showFeedback('No pudimos comprobar el dominio en este momento. Revisa tu conexión e inténtalo nuevamente.','error');
+    showFeedback(sending?'No pudimos confirmar si la solicitud llegó. Antes de reenviarla, puedes consultar por correo a KHALUC.':'No pudimos comprobar el dominio en este momento. Revisa tu conexión e inténtalo nuevamente.','error');
   }finally{
     clearTimeout(timer);
-    if(activeCheck===controller){activeCheck=null;setBusy(false);}
+    if(activeCheck===controller){
+      activeCheck=null;
+      if(sending){sending=false;[...fields,...planButtons].forEach(field=>field.disabled=false);}
+      setBusy(false);
+    }
   }
 });
 document.querySelector('#download').addEventListener('click',()=>{
@@ -145,4 +171,5 @@ document.querySelector('#copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(request);status.textContent='Solicitud copiada.';}
   catch{status.textContent='No se pudo copiar. Usa la opción Descargar solicitud.';}
 });
+
 

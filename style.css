@@ -173,3 +173,6 @@ footer{background:var(--lavender);color:var(--plum)}
 #quote-form .button:disabled{cursor:wait;opacity:.7;transform:none}
 #quote-form [hidden]{display:none!important}
 
+
+#quote-form .field-hint a{color:var(--deep-olive);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+
