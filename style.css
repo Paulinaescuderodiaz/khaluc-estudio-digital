@@ -198,3 +198,10 @@ footer{background:var(--lavender);color:var(--plum)}
 @media(max-width:730px){.launch-section{padding-top:24px}.launch-offer{grid-template-columns:1fr;gap:24px;text-align:center;padding:28px 20px}.launch-action{gap:16px}.launch-action .button{width:100%}.launch-copy h2{font-size:32px}.price-current{font-size:36px}}
 @media(max-width:380px){.launch-offer{padding:23px 16px}.launch-copy h2{font-size:28px}.price-current{font-size:32px}}
 
+
+/* Accesibilidad: navegación por teclado y preferencias de movimiento. */
+.skip-link{position:fixed;z-index:1000;top:12px;left:12px;padding:12px 18px;background:#303e28;color:#fff;border-radius:6px;transform:translateY(-200%)}
+.skip-link:focus{transform:translateY(0)}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #51365b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+

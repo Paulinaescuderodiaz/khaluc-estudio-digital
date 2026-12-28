@@ -52,8 +52,13 @@ menu.addEventListener('click',()=>{
   menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
 });
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú');
 }));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&nav.classList.contains('open')){
+    nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú');menu.focus();
+  }
+});
 const form=document.querySelector('#quote-form'),plan=document.querySelector('#plan-select');
 const result=document.querySelector('#quote-result'),status=document.querySelector('#copy-status');
 const feedback=document.querySelector('#quote-feedback'),submit=document.querySelector('#quote-submit');
@@ -171,5 +176,6 @@ document.querySelector('#copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(request);status.textContent='Solicitud copiada.';}
   catch{status.textContent='No se pudo copiar. Usa la opción Descargar solicitud.';}
 });
+
 
 

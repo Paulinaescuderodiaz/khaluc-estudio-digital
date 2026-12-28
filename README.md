@@ -61,3 +61,14 @@ Paulina Escudero — Desarrollo frontend y soluciones digitales.
 
 La campaña se muestra en HTML/CSS. No se utiliza un contador de cupos ficticio ni automático; el estudio controla las tres contrataciones confirmadas. Al agotarse, retirar la sección `#lanzamiento`, los precios de lanzamiento y las referencias a la promoción del formulario, restablecer los precios regulares y publicar los cambios. Los importes promocionales equivalen al 90% de los precios regulares, en CLP.
 
+
+## SEO técnico y accesibilidad
+
+- URL canónica: https://paulinaescuderodiaz.github.io/khaluc-estudio-digital/
+- Título y descripción orientados a las búsquedas de diseño web para pymes en Chile; etiquetas Open Graph y Twitter para compartir enlaces.
+- Datos estructurados JSON-LD de la organización, sitio y página, sin reseñas ni puntuaciones inventadas.
+- Sitemap XML con la URL canónica: https://paulinaescuderodiaz.github.io/khaluc-estudio-digital/sitemap.xml
+- Enlace para saltar al contenido, foco visible, cierre del menú móvil con Escape y respeto a la preferencia de movimiento reducido.
+- Google Search Console: verificar la propiedad de prefijo de URL antes de enviar el sitemap y solicitar indexación. No se afirma que Google ya haya indexado el sitio.
+- El robots.txt válido corresponde a la raíz del dominio de GitHub Pages, no a esta carpeta; no se cambia la configuración de otros proyectos.
+
