@@ -2,12 +2,12 @@
 (()=>{
   'use strict';
   // Solo un identificador de medición público y verificado. Vacío = medición desactivada.
-  const measurementId = '';
+  const measurementId = 'G-Q13EZ5QTN3';
   const key='khaluc_analytics_preference_v1';
   const isPublished=location.protocol==='https:'&&location.hostname==='paulinaescuderodiaz.github.io'&&location.pathname.startsWith('/khaluc-estudio-digital/');
   const valid=isPublished&&/^G-[A-Z0-9]{6,20}$/.test(measurementId);
   const disabled='ga-disable-'+measurementId;
-  const allowedPages=new Set(['','index.html','diagnostico.html','pethub.html','demo-restaurante.html','demo-estetica.html','demo-profesional.html','demo-tienda.html']);
+  const allowedPages=new Set(['','index.html','diagnostico.html','privacidad.html','pethub.html','demo-restaurante.html','demo-estetica.html','demo-profesional.html','demo-tienda.html']);
   const pathname=location.pathname;
   const filename=pathname.split('/').pop()||'';
   const pageName=allowedPages.has(filename)?(filename==='index.html'||!filename?'inicio':filename.replace('.html','')):'otra';
@@ -88,7 +88,7 @@
   function showBanner(trigger){
     if(!banner){
       banner=document.createElement('section');banner.className='analytics-consent';banner.setAttribute('aria-labelledby','analytics-title');banner.setAttribute('role','region');
-      banner.innerHTML='<div class="analytics-copy"><h2 id="analytics-title">¿Nos ayudas a mejorar KHALUC?</h2><p>Con tu permiso usamos Google Analytics para entender visitas y acciones generales. No enviamos tus datos de contacto ni tus respuestas al diagnóstico. Puedes rechazarlo y seguir usando el sitio.</p><a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer">Privacidad de Google</a></div><div class="analytics-actions"><button type="button" data-choice="declined">Rechazar</button><button type="button" data-choice="accepted">Aceptar medición</button></div>';
+      banner.innerHTML='<div class="analytics-copy"><h2 id="analytics-title">¿Nos ayudas a mejorar KHALUC?</h2><p>Con tu permiso usamos Google Analytics para entender visitas y acciones generales. No enviamos tus datos de contacto ni tus respuestas al diagnóstico. Puedes rechazarlo y seguir usando el sitio.</p><a href="privacidad.html">Privacidad y cookies</a> · <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer">Cómo utiliza Google los datos</a></div><div class="analytics-actions"><button type="button" data-choice="declined">Rechazar</button><button type="button" data-choice="accepted">Aceptar medición</button></div>';
       document.body.append(banner);
       banner.querySelectorAll('[data-choice]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.choice)));
     }

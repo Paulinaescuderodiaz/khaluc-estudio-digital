@@ -10,3 +10,15 @@
 .analytics-actions button{background:#435439;color:#fff;border:1px solid #435439;min-height:44px;padding:10px 14px;border-radius:9px;font:700 13px/1.3 Arial,sans-serif;cursor:pointer}
 .analytics-actions button:focus-visible,.analytics-settings:focus-visible{outline:3px solid #76568a;outline-offset:3px}
 @media(max-width:640px){.analytics-consent{display:block;padding:15px}.analytics-actions{margin-top:12px;display:grid;grid-template-columns:1fr 1fr}.analytics-actions button{padding:9px 8px}.analytics-copy h2{font-size:16px}}
+
+.analytics-privacy{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.footer>.analytics-privacy,.footer>.analytics-settings{margin:8px 12px}
+.analytics-copy a{display:inline-block}
+.privacy-main{max-width:840px;margin:0 auto;padding:clamp(32px,7vw,64px) 20px}
+.privacy-main h1{font:400 clamp(36px,6vw,56px)/1.1 Georgia,serif;margin:12px 0 16px}
+.privacy-main h2{font:400 26px/1.2 Georgia,serif;margin:28px 0 10px}
+.privacy-main p,.privacy-main li{font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+.privacy-main a:not(.button){text-decoration:underline;text-underline-offset:3px}
+.privacy-main ul{padding-left:22px}
+.privacy-main .analytics-settings{font-weight:700}
+.privacy-main .button{margin-top:12px}
