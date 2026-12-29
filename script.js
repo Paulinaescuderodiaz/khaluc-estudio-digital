@@ -65,7 +65,10 @@ const feedback=document.querySelector('#quote-feedback'),submit=document.querySe
 const fields=['nombre','negocio','email','plan','idea'].map(name=>form.elements.namedItem(name));
 const planButtons=[...document.querySelectorAll('.plan-btn')];
 const touched=new Set();
-let request='',activeCheck=null,sending=false;
+let request='',activeCheck=null,sending=false,quoteStarted=false,leadSource='directo';
+function markQuoteStart(){
+  if(!quoteStarted){quoteStarted=true;window.khalucTrack?.('quote_start');}
+}
 form.noValidate=true;
 function fieldError(field,message) {
   const element=document.querySelector('#'+field.name+'-error');
@@ -95,17 +98,18 @@ function fieldChanged(field) {
 }
 fields.forEach(field=>{
   field.addEventListener('blur',()=>{touched.add(field.name);fieldError(field,validateField(field.name,field.value));});
-  field.addEventListener('input',()=>fieldChanged(field));
-  if(field.tagName==='SELECT') field.addEventListener('change',()=>fieldChanged(field));
+  field.addEventListener('input',()=>{markQuoteStart();fieldChanged(field);});
+  if(field.tagName==='SELECT') field.addEventListener('change',()=>{markQuoteStart();fieldChanged(field);});
 });
 planButtons.forEach(b=>b.addEventListener('click',()=>{
   if(sending) return;
-  plan.value=b.dataset.plan;fieldChanged(plan);document.querySelector('#cotizar').scrollIntoView();
+  plan.value=b.dataset.plan;window.khalucTrack?.('select_plan',{plan:plan.value});markQuoteStart();fieldChanged(plan);document.querySelector('#cotizar').scrollIntoView();
   plan.focus({preventScroll:true});
 }));
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(activeCheck) return;
+  markQuoteStart();
   resetResult();showFeedback('');
   let firstInvalid=null;
   for(const field of fields){
@@ -149,8 +153,9 @@ form.addEventListener('submit',async e=>{
       return;
     }
     showFeedback('');
+    window.khalucTrack?.('generate_lead',{plan:snapshot.plan,source:leadSource});
     request=['SOLICITUD DE COTIZACIÓN — KHALUC ESTUDIO DIGITAL','Nombre: '+snapshot.nombre,'Negocio: '+snapshot.negocio,'Correo: '+snapshot.email,'Servicio: '+snapshot.plan,'Descripción: '+snapshot.idea].join('\n');
-    form.reset();touched.clear();fields.forEach(field=>fieldError(field,''));
+    form.reset();quoteStarted=false;leadSource='directo';touched.clear();fields.forEach(field=>fieldError(field,''));
     result.hidden=false;status.textContent='';
     result.scrollIntoView({block:'nearest',behavior:'smooth'});
   }catch(error){
@@ -179,3 +184,20 @@ document.querySelector('#copy').addEventListener('click',async()=>{
 
 
 
+
+/* El diagnóstico entrega solo un borrador local, nunca realiza un envío. */
+if(new URLSearchParams(location.search).get('origen')==='diagnostico'){
+  const storageKey='khaluc_diagnostico_propuesta_v1';
+  try{
+    const raw=sessionStorage.getItem(storageKey);sessionStorage.removeItem(storageKey);
+    const draft=JSON.parse(raw||'null');
+    if(draft&&typeof draft.brief==='string'&&draft.brief.length>=20&&draft.brief.length<=2000&&!validateField('plan',String(draft.plan))){
+      const idea=form.elements.namedItem('idea');
+      if(!idea.value.trim()&&!plan.value){
+        idea.value=draft.brief;plan.value=draft.plan;leadSource='diagnostico';
+        const notice=document.createElement('p');notice.setAttribute('role','status');notice.className='diagnosis-prefill';notice.textContent='Tu resumen del diagnóstico fue agregado. Puedes editarlo y completar los datos antes de enviar tu solicitud.';
+        form.prepend(notice);
+      }
+    }
+  }catch{/* El formulario sigue disponible si el almacenamiento está bloqueado. */}
+}

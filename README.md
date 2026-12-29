@@ -133,3 +133,30 @@ Lighthouse 12.8.2 y Chromium 158; una ejecución por página y perfil en servido
 | PetHub móvil | 100 | 100 | 100 | 100 | 0,90 s |
 
 *La puntuación SEO de Casa Bruma refleja la decisión intencional de no indexar las demos ficticias. CLS de 0 en las cuatro mediciones. El peso de recursos observado para el inicio fue 103.876 bytes en móvil y 290.301 en escritorio (la imagen diferida del portafolio llegó a cargarse en este perfil). No son datos de usuarios reales, ni acreditan posicionamiento o resultados comerciales.
+
+## Fase 5 — Captación de clientes (29 de diciembre de 2026)
+
+### Diagnóstico digital gratuito
+
+- `diagnostico.html` incorpora una autoevaluación de seis preguntas (objetivo y cinco dimensiones: presencia web, experiencia móvil, visibilidad, contacto y organización).
+- El resultado orientativo de 0 a 100 se calcula solo con las respuestas; no verifica el posicionamiento, el rendimiento ni la situación técnica real del negocio. Presenta tres recomendaciones prioritarias y una solución a evaluar.
+- No pide registro ni datos personales para entregar el resultado. El visitante puede copiar su resumen, repetir la evaluación o, voluntariamente, preparar una cotización en el formulario existente. Únicamente al solicitar una propuesta se guarda el resumen temporalmente en sessionStorage; no se envían datos hasta la confirmación del formulario.
+- Se añadió una sección y enlaces desde el inicio, navegación y pie de página; se conserva la configuración de Formspree, precios y promociones anteriores.
+
+### Medición y privacidad
+
+`analytics.js` prepara la integración gratuita de GA4. **Estado actual: desactivada, pendiente de finalización de la propiedad y de un ID de medición real.** No se carga el script de Google, no se registran eventos ni se muestra el aviso de medición mientras el ID esté vacío. Una vez obtenido el ID real, la integración solo funciona en el sitio publicado, después de que el visitante acepte de forma explícita; puede rechazarla y modificar su preferencia desde el pie de página. No se habilita personalización publicitaria ni se envían nombres, correos, mensajes o respuestas al diagnóstico. Los parámetros de campaña se limitan a etiquetas simples; la preferencia se guarda en el navegador. En el flujo de datos de GA4 debe desactivarse la medición mejorada para evitar duplicaciones y revisarse la configuración de privacidad.
+
+| Evento | Significado |
+|---|---|
+| `page_view` | Visita a una página del sitio |
+| `diagnostic_open`, `diagnostic_start`, `diagnostic_complete` | Apertura, inicio y finalización del diagnóstico |
+| `diagnostic_quote`, `quote_cta`, `quote_start` | Interés en una propuesta o inicio de solicitud |
+| `select_plan`, `view_portfolio_item`, `contact_email` | Selección de servicio, visita a un proyecto, clic de contacto |
+| `generate_lead` | Cotización confirmada por Formspree (respuesta exitosa; no clic ni intento de envío) |
+
+Cuando se active GA4, marcar `generate_lead` como evento clave y verificar la recepción en la propiedad; no se han medido conversiones o visitas reales. No se introducen nuevas suscripciones de pago.
+
+### Pruebas funcionales
+
+Chromium 138, 390 × 844 y 1440 × 900: navegación, cálculo de resultados, reinicio, traspaso del resumen y plan al formulario, aceptación/rechazo/revocación de medición, conservación de preferencias entre páginas, comprobación de parámetros no personales, flujo de error y éxito de cotización, verificación de recursos y desbordamientos en todas las páginas. Ambas ejecuciones pasaron sin errores de JavaScript ni recursos fallidos. Se usó un ID ficticio y se interceptaron las peticiones a Google, Formspree y DNS exclusivamente en una copia de prueba. No se enviaron cotizaciones reales ni se registraron visitas reales. La publicación usa el ID vacío hasta la activación.

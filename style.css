@@ -228,3 +228,13 @@ footer{background:var(--lavender);color:var(--plum)}
 .portfolio-projects .portfolio-link span{margin-left:5px;color:inherit;font-size:inherit}
 .portfolio-note{color:var(--muted);font-size:14px;margin-top:22px}
 @media(max-width:730px){.portfolio-projects .preview{aspect-ratio:4/3}.portfolio-filter{font-size:13px;padding:9px 13px}}
+
+/* Fase 5: enlace al diagnóstico, no aumenta el peso visual de la portada. */
+.diagnosis-promo{padding-top:0;padding-bottom:42px}
+.diagnosis-promo-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(22px,4vw,38px);background:var(--lavender);border:1px solid #d9cbe3;border-radius:20px}
+.diagnosis-promo-inner h2{font-size:clamp(28px,3vw,42px);margin:8px 0 12px}
+.diagnosis-promo-inner p:not(.eyebrow){margin:0;max-width:675px}
+.diagnosis-promo-inner .button{flex:0 0 auto;gap:10px}
+.diagnosis-prefill{padding:14px;background:#eaf0e2;border:1px solid #b3c2aa;border-radius:9px;color:var(--deep-olive);font-size:14px;line-height:1.5}
+@media(max-width:900px) and (min-width:731px){header .nav nav{gap:12px}header .nav nav>a{font-size:12px}header .nav nav .button{padding:9px 12px;min-height:40px}}
+@media(max-width:730px){.diagnosis-promo-inner{display:block}.diagnosis-promo-inner .button{margin-top:18px;width:100%}.diagnosis-promo{padding-bottom:28px}}
