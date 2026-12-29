@@ -41,9 +41,10 @@
     window.gtag=function(){window.dataLayer.push(arguments);};
     window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    // Una sola vista automática de la etiqueta por documento; no emitir otra vista manual.
+    window.gtag('set',baseParams);
     window.gtag('js',new Date());
-    window.gtag('config',measurementId,{...baseParams,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'khaluc',cookie_path:pathname.slice(0,pathname.lastIndexOf('/')+1),cookie_expires:15552000,cookie_update:false});
-    window.gtag('event','page_view',{...baseParams,send_to:measurementId});
+    window.gtag('config',measurementId,{...baseParams,send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'khaluc',cookie_path:pathname.slice(0,pathname.lastIndexOf('/')+1),cookie_expires:15552000,cookie_update:false});
     const tag=document.createElement('script');tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(measurementId);
     document.head.append(tag);
   }

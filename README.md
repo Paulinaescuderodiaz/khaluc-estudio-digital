@@ -160,3 +160,7 @@ Se marcó `generate_lead` como evento clave creado desde código, una vez por ev
 ### Pruebas funcionales
 
 Chromium 138, 390 × 844 y 1440 × 900: navegación, cálculo de resultados, reinicio, traspaso del resumen y plan al formulario, aceptación/rechazo/revocación de medición, conservación de preferencias entre páginas, comprobación de parámetros no personales, flujo de error y éxito de cotización, verificación de recursos y desbordamientos en todas las páginas. Ambas ejecuciones pasaron sin errores de JavaScript ni recursos fallidos. Se usó un ID ficticio y se interceptaron las peticiones a Google, Formspree y DNS exclusivamente en una copia de prueba. No se enviaron cotizaciones reales ni se registraron visitas reales. Las pruebas aisladas usan un identificador ficticio; la publicación contiene el identificador real.
+
+### Verificación en producción
+
+Se confirmó la recepción de eventos en Tiempo real de GA4 con una visita técnica identificada mediante UTM (no equivale a tráfico comercial). La sesión inicial mostró dos vistas; se simplificó la implementación para usar solo la vista automática de la etiqueta, manteniendo parámetros de página saneados y sin enviar un segundo evento manual. Se crearon las dimensiones de evento `service_plan` (Servicio seleccionado), `lead_source` (Origen de la cotización) y `portfolio_item` (Proyecto del portafolio).
